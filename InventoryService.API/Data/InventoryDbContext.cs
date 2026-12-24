@@ -8,9 +8,12 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<ProcessedMessage>()
-            .HasIndex(x => new { x.ConsumerName, x.MessageId })
-            .IsUnique();
+        modelBuilder.Entity<ProcessedMessage>(entity =>
+        {
+            entity.Property(x => x.ConsumerName).HasMaxLength(200);
+            entity.Property(x => x.MessageId).HasMaxLength(200);
+            entity.HasIndex(x => new { x.ConsumerName, x.MessageId }).IsUnique();
+        });
     }
 }
 

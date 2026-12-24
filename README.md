@@ -9,7 +9,7 @@ A hands-on .NET 10 solution demonstrating asynchronous communication between mic
 ```text
 RabbitMQ.ECommerce.slnx
 ├── OrderService.API/                 # Order API and RabbitMQ publisher
-├── InventoryService.API/             # Inventory consumers and SQLite idempotency demo
+├── InventoryService.API/             # Inventory consumers and SQL Server idempotency demo
 ├── NotificationService.API/          # Notification consumers
 ├── RabbitMQ.Infrastructure/           # Shared RabbitMQ connection/configuration
 └── RabbitMQ.Cluster/
@@ -25,7 +25,7 @@ RabbitMQ.ECommerce.slnx
 - C# and RabbitMQ.Client 7.x
 - RabbitMQ 4 with Management UI
 - Docker Compose
-- SQLite with Entity Framework Core (idempotency demonstration)
+- SQL Server with Entity Framework Core (idempotency demonstration)
 - Prometheus and Grafana
 
 ## Messaging concepts demonstrated
@@ -36,7 +36,7 @@ RabbitMQ.ECommerce.slnx
 - Publisher confirms and serialized publishing through a channel
 - Manual consumer acknowledgements and prefetch/QoS
 - Retry queues with TTL and dead-letter exchanges/queues
-- Idempotent message processing with SQLite
+- Idempotent message processing with SQL Server
 - Quorum queues and a three-node RabbitMQ cluster
 - Cluster node failure, leader election, and quorum recovery
 - Prometheus metrics collection and Grafana dashboards
@@ -117,7 +117,7 @@ This hostname works because Grafana and Prometheus share the Docker network. Pro
 
 ## 3. Configure the .NET services
 
-The shared connection provider reads these configuration keys:
+The shared connection provider and `InventoryService.API` read these configuration keys (loaded automatically from `.env` at the repository root on startup, or overridden via User Secrets / shell environment variables):
 
 ```text
 RabbitMQ:HostName
@@ -125,9 +125,12 @@ RabbitMQ:Port
 RabbitMQ:UserName
 RabbitMQ:Password
 RabbitMQ:VirtualHost
+ConnectionStrings:InventoryDb
 ```
 
-For local development, configure them using .NET User Secrets or environment variables rather than committing passwords. For example, PowerShell environment variables for a local run:
+Ensure a SQL Server instance matching `ConnectionStrings__InventoryDb` in `.env` is running before starting `InventoryService.API` (for example, a local SQL Server / LocalDB instance or a SQL Server Docker container). On startup, `InventoryService.API` automatically creates the `InventoryIdempotencyDb` database and `ProcessedMessages` table if they do not exist.
+
+You can also override any key per terminal session with PowerShell environment variables:
 
 ```powershell
 $env:RabbitMQ__HostName = "localhost"
@@ -135,9 +138,10 @@ $env:RabbitMQ__Port = "5672"
 $env:RabbitMQ__UserName = "<your-user>"
 $env:RabbitMQ__Password = "<your-password>"
 $env:RabbitMQ__VirtualHost = "/"
+$env:ConnectionStrings__InventoryDb = "Server=localhost,1434;Database=InventoryIdempotencyDb;User Id=sa;Password=<your-password>;Encrypt=True;TrustServerCertificate=True;"
 ```
 
-Set the variables in the terminal where you launch each service. Use the appropriate host port if connecting to rabbit2 or rabbit3.
+Use the appropriate host port if connecting to `rabbit2` or `rabbit3`.
 
 ## 4. Build and run the services
 
@@ -210,7 +214,7 @@ Before pushing this project to a public repository:
 1. Add a root `.gitignore` covering `.vs/`, `bin/`, `obj/`, `*.user`, local database files, and environment files.
 2. Remove generated build output and IDE state from Git tracking.
 3. Replace development passwords, the Erlang cookie, and any other secrets with environment variables or local-only configuration.
-4. Do not commit SQLite runtime databases, Prometheus data, or Grafana data.
+4. Do not commit `.env`, Prometheus data, or Grafana data.
 5. Verify that no real credentials or personal machine paths remain in tracked files.
 
 ## License
