@@ -1,0 +1,61 @@
+
+services:
+  rabbit1:
+    image: rabbitmq:4-management
+    container_name: rabbit1
+    hostname: rabbit1
+    environment:
+      RABBITMQ_NODENAME: rabbit@rabbit1
+      RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_ERLANG_COOKIE:?Set RABBITMQ_ERLANG_COOKIE in .env}
+      RABBITMQ_DEFAULT_USER: ${RabbitMQ__UserName:?Set RabbitMQ__UserName in .env}
+      RABBITMQ_DEFAULT_PASS: ${RabbitMQ__Password:?Set RabbitMQ__Password in .env}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbit1_data:/var/lib/rabbitmq
+    networks:
+      - rabbitmq-cluster
+
+  rabbit2:
+    image: rabbitmq:4-management
+    container_name: rabbit2
+    hostname: rabbit2
+    environment:
+      RABBITMQ_NODENAME: rabbit@rabbit2
+      RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_ERLANG_COOKIE:?Set RABBITMQ_ERLANG_COOKIE in .env}
+      RABBITMQ_DEFAULT_USER: ${RabbitMQ__UserName:?Set RabbitMQ__UserName in .env}
+      RABBITMQ_DEFAULT_PASS: ${RabbitMQ__Password:?Set RabbitMQ__Password in .env}
+    ports:
+      - "5673:5672"
+      - "15673:15672"
+    volumes:
+      - rabbit2_data:/var/lib/rabbitmq
+    networks:
+      - rabbitmq-cluster
+
+  rabbit3:
+    image: rabbitmq:4-management
+    container_name: rabbit3
+    hostname: rabbit3
+    environment:
+      RABBITMQ_NODENAME: rabbit@rabbit3
+      RABBITMQ_ERLANG_COOKIE: ${RABBITMQ_ERLANG_COOKIE:?Set RABBITMQ_ERLANG_COOKIE in .env}
+      RABBITMQ_DEFAULT_USER: ${RabbitMQ__UserName:?Set RabbitMQ__UserName in .env}
+      RABBITMQ_DEFAULT_PASS: ${RabbitMQ__Password:?Set RabbitMQ__Password in .env}
+    ports:
+      - "5674:5672"
+      - "15674:15672"
+    volumes:
+      - rabbit3_data:/var/lib/rabbitmq
+    networks:
+      - rabbitmq-cluster
+
+networks:
+  rabbitmq-cluster:
+    driver: bridge
+
+volumes:
+  rabbit1_data:
+  rabbit2_data:
+  rabbit3_data:

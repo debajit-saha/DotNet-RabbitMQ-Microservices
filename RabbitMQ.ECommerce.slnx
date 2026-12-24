@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="InventoryService.API/InventoryService.API.csproj" Id="a3ef92cc-12b7-4ea1-bf05-c68a48a2e40a" />
+  <Project Path="NotificationService.API/NotificationService.API.csproj" Id="46a9ebdf-9ffc-4cb6-90b5-bbe58bbb3b98" />
+  <Project Path="OrderService.API/OrderService.API.csproj" />
+  <Project Path="RabbitMQ.Infrastructure/RabbitMQ.Infrastructure.csproj" />
+</Solution>

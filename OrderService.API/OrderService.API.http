@@ -1,0 +1,34 @@
+@OrderService.API_HostAddress = http://localhost:5145
+
+### Publish using the direct exchange
+POST {{OrderService.API_HostAddress}}/api/orders/direct
+Content-Type: application/json
+
+{
+  "customerName": "Jordan Smith",
+  "productName": "Keyboard",
+  "quantity": 1,
+  "totalAmount": 79.99
+}
+
+### Publish using the fanout exchange
+POST {{OrderService.API_HostAddress}}/api/orders/fanout
+Content-Type: application/json
+
+{
+  "customerName": "Jordan Smith",
+  "productName": "Keyboard",
+  "quantity": 1,
+  "totalAmount": 79.99
+}
+
+### Publish using the topic exchange
+POST {{OrderService.API_HostAddress}}/api/orders/topic
+Content-Type: application/json
+
+{
+  "customerName": "Jordan Smith",
+  "productName": "Keyboard",
+  "quantity": 1,
+  "totalAmount": 79.99
+}
