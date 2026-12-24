@@ -63,7 +63,7 @@ docker compose version
 From the repository root, run:
 
 ```bash
-docker compose -f RabbitMQ.Cluster/docker-compose.yml up -d
+docker compose --env-file .env -f RabbitMQ.Cluster/docker-compose.yml up -d
 ```
 
 The cluster Compose file defines three RabbitMQ nodes with persistent Docker volumes. Copy `.env.example` to `.env` in the repository root and set your local RabbitMQ username, password, and shared Erlang cookie before starting the cluster. Docker Compose reads these values from `.env`; `.env` is excluded from Git.
@@ -76,7 +76,7 @@ The cluster Compose file defines three RabbitMQ nodes with persistent Docker vol
 | rabbit2 | `localhost:5673` | http://localhost:15673 |
 | rabbit3 | `localhost:5674` | http://localhost:15674 |
 
-Do not publish real credentials or Erlang cookies to source control. The .NET services do not load `.env` automatically, so supply the same RabbitMQ settings through .NET User Secrets or process environment variables when running them on the host.
+Do not publish real credentials or Erlang cookies to source control. The .NET services automatically load `.env` from the repository root on startup (when those variables are not already set in the process environment), and you can still override them with `.NET` User Secrets or shell environment variables.
 
 Check the cluster:
 

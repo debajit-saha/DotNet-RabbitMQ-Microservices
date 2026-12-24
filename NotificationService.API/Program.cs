@@ -1,6 +1,8 @@
 using RabbitMQ.Infrastructure;
 using NotificationService.API.Messaging;
 
+DotEnvLoader.Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Run the direct, fanout, and topic notification consumers as background services.

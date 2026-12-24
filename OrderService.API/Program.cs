@@ -1,6 +1,8 @@
 using OrderService.API.Messaging;
 using RabbitMQ.Infrastructure;
 
+DotEnvLoader.Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Register the API endpoints, development documentation, and shared RabbitMQ publisher.

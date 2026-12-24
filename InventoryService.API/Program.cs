@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Infrastructure;
 using InventoryService.API.Messaging;
 
+DotEnvLoader.Load();
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Run each Inventory consumer as a background service alongside the API host.
